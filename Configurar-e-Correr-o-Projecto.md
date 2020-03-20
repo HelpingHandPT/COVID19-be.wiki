@@ -19,7 +19,7 @@ Este caminho pode ser qualquer directoria fora do repositório
 
 A prompt da linha de comandos terá agora como prefixo o  nome do ambiente virtual.
 
-*Por exemplo, o caminho `C:\folder1\myvenv`*  corresponde a um ambiente virtual chamado *myenv*. Após activar o ambiente, a linha de comandos deverá ficar assim:
+*Por exemplo, o caminho `C:\folder1\myvenv`*  corresponde a um ambiente virtual chamado *myenv*. Após activar o ambiente, a linha de comandos deverá aparecer da seguinte forma:
 ```
 (myvenv) C:\
 ```
