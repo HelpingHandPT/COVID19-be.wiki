@@ -1,0 +1,1 @@
+Esta secção detalha alguns aspectos do projecto.
