@@ -93,9 +93,9 @@ Por exemplo, para um ambiente virtual designado `myenv`, a localização do exec
 
 4. Em **Parameters:** inserir `runserver`
 
-5. Opcionalmente, poderá ser dado um nome mais específico à configuração em **Name:**, por exemplo, algo como _Run Server_
+5. Opcionalmente, poderá ser dado um nome mais específico à configuração em **Name**, por exemplo, algo como _"Run Server"_
 
-6. Certificar que **Python interpreter:** corresponde ao ambiente virtual criado para este projecto.
+6. Certificar que **Python interpreter** corresponde ao ambiente virtual criado para este projecto.
 
 7. No fim, a configuração deverá estar assim. Clicar em **OK**
 
