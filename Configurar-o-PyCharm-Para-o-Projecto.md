@@ -88,3 +88,23 @@ Por exemplo, para um ambiente virtual designado `myenv`, a localização do exec
 <p align="center">
 <img src="./PyCharmConfig/PyCharm11.gif" width="650">
 </p>
+
+3. Em **Script path:**, inserir a localização do ficheiro `manage.py`, localizado dentro da pasta do servidor (`COVID19-be/django_server/manage.py`)
+
+4. Em **Parameters:** inserir `runserver`
+
+5. Opcionalmente, poderá ser dado um nome mais específico à configuração em **Name:**, por exemplo, algo como _Run Server_
+
+6. Certificar que **Python interpreter:** corresponde ao ambiente virtual criado para este projecto.
+
+7. No fim, a configuração deverá estar assim. Clicar em **OK**
+
+<p align="center">
+<img src="./PyCharmConfig/PyCharm12.png" width="650">
+</p>
+
+8. Finalmente, para correr o projecto, clicar no botão **▷**
+
+<p align="center">
+<img src="./PyCharmConfig/PyCharm13.gif" width="650">
+</p>
