@@ -9,6 +9,9 @@ O IDE dispõe de duas edições:
 
 Enquanto que a versão Profissional já tem integrado o suporte para Django, a versão de Comunidade não inclui esse suporte. Este guia aplica-se à versão de Comunidade.
 
+## Nota
+
+O PyCharm cria automaticamente pastas `.idea` que armazenam as configurações do IDE. Estas pastas são ignoradas pelo git durante os commits pelo que não é necessário utilizar o projecto fora do repositório.
 
 # Abrir o Projecto e Configurar o Interpretador e Ambiente Virtual
 
@@ -68,4 +71,14 @@ Por exemplo, para um ambiente virtual designado `myenv`, a localização do exec
 
 <p align="center">
 <img src="./PyCharmConfig/PyCharm9.png" width="650">
+</p>
+
+
+
+# Configurar Execução do Projecto
+
+Para correr o servidor directamente no IDE,  clicar na barra de topo, à direita em **Add Configuration...**
+
+<p align="center">
+<img src="./PyCharmConfig/PyCharm10.png" width="650">
 </p>
