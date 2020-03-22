@@ -77,8 +77,14 @@ Por exemplo, para um ambiente virtual designado `myenv`, a localização do exec
 
 # Configurar Execução do Projecto
 
-Para correr o servidor directamente no IDE,  clicar na barra de topo, à direita em **Add Configuration...**
+1. Para correr o servidor directamente no IDE,  clicar na barra de topo, à direita em **Add Configuration...**
 
 <p align="center">
 <img src="./PyCharmConfig/PyCharm10.png" width="650">
+</p>
+
+2. Clicar no botão **+** e escolher **Python**
+
+<p align="center">
+<img src="./PyCharmConfig/PyCharm11.gif" width="650">
 </p>
