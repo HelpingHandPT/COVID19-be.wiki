@@ -100,7 +100,7 @@ Por exemplo, para um ambiente virtual designado `myenv`, a localização do exec
 7. No fim, a configuração deverá estar assim. Clicar em **OK**
 
 <p align="center">
-<img src="./PyCharmConfig/PyCharm12.png" width="650">
+<img src="./PyCharmConfig/PyCharm12.png" width="800">
 </p>
 
 8. Finalmente, para correr o projecto, clicar no botão **▷**
