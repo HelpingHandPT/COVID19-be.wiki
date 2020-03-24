@@ -28,7 +28,7 @@ A prompt da linha de comandos terá agora como prefixo o  nome do ambiente virtu
 
 Para desativar o ambiente virtual em Windows, Linux e Mac OS executar:
 ```
-deactivate
+> deactivate
 ```
 
 ## Instalar Os Módulos Necessários no Ambiente Virtual
