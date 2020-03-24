@@ -24,6 +24,13 @@ A prompt da linha de comandos terá agora como prefixo o  nome do ambiente virtu
 (myvenv) C:\
 ```
 
+## Desactivar o Ambiente Virtual
+
+Para desativar o ambiente virtual em Windows, Linux e Mac OS executar:
+```
+deactivate
+```
+
 ## Instalar Os Módulos Necessários no Ambiente Virtual
 1) Com o ambiente virtual activo na linha de comandos, navegar até à directoria do projecto
 
