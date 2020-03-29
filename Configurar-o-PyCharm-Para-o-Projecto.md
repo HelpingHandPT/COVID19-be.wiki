@@ -3,8 +3,9 @@ Qualquer editor ou IDE de python pode ser usado para este projecto. Esta página
 
 O PyCharm é um dos IDE's mais populares para python e é compatível com todos os 3 sistemas operativos mais comuns: Windows, Mac OS e Sistemas Baseados em Linux.
 
-O IDE dispõe de duas edições:
+O IDE dispõe de três edições:
 * A versão **Comunidade** que é gratuita
+* A versão **Educação** que é gratuita para estudantes com um UI mais simples do que a versão Comunidade
 * A versão **Profissional** que e paga e inclui mais suporte para aplicações específicas
 
 Enquanto que a versão Profissional já tem integrado o suporte para Django, a versão de Comunidade não inclui esse suporte. Este guia aplica-se à versão de Comunidade.
