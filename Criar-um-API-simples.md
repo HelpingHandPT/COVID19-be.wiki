@@ -14,7 +14,7 @@ TODO
 
 TODO
 
-### Instalar python mysql
+### Instalar python mysqlclient
 
 TODO
 
