@@ -78,7 +78,7 @@ Exemplo:
 
 ## @api_view e APIView
 
-O decorador `@api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas FBVs).
+O decorador `@api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas **FBVs**).
 
 Exemplo:
 
@@ -120,7 +120,7 @@ Exemplo:
             return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-`APIView`, por sua vez, é uma classe que todas as CBVs devem extender.
+`APIView`, por sua vez, é uma classe que todas as **CBVs** devem extender.
 
 Exemplo:
 
