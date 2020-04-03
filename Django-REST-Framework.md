@@ -30,6 +30,28 @@ Exemplo:
             model= Student
             fields=['id','name','score']
 
+Se os estudantes pudessem fazer pedidos, teríamos de usar [Nested Serializers](https://www.django-rest-framework.org/api-guide/relations/#nested-relationships)
+
+Exemplo:
+
+    class PedidosSerializer(serializers.ModelSerializer):
+        class Meta:
+            model=Pedidos
+            fields='__all__' #nomenclatura para introduzir todos os campos do modelo
+
+    class StudentSerializer(serializers.ModelSerializer):
+        pedidos = PedidosSerializer(read_only=True,many=True) # many=True significa que um Student pode ter mais do que um pedido
+        class Meta:
+            model = Student
+            fields='__all__'
+
+O modelo Pedidos seria algo semelhante a isto
+
+    class Pedidos(models.Model):
+        title = models.CharField(max_length=20)
+        description=models.CharField(max_length=10)
+        student= models.ForeignKey(Student,related_name='students',on_delete=models.CASCADE)
+
 ## ORM
 
 Outra funcionalidade útil é o Django Object Relational Mapping (ORM) que permite criar através de métodos operações de BD sem escrever qualquer linha de SQL.
