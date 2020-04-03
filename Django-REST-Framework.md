@@ -52,7 +52,7 @@ DRF inclui suporte para estilos de [Paginação](https://www.django-rest-framewo
 
 ## Segurança
 
-DRF suporta criação de Autenticação, Autorização e OAuth. Para isso basta apenas configurarmos, ou seja, não precisaremos de muito código para tal.
+DRF suporta criação de [Autenticação](https://www.django-rest-framework.org/api-guide/authentication/), [Autorização](https://www.django-rest-framework.org/api-guide/permissions/) e OAuth. Para isso basta apenas configurarmos, ou seja, não precisaremos de muito código para tal.
 
 
 # Componentes
