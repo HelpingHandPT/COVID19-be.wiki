@@ -13,7 +13,7 @@ Os exemplos providenciados nesta página de Wiki terão como por base o seguinte
 
 ## CBVs e FBVs
 
-Através desta extensão podemos criar RESTful APIs através de [Class Based Views](https://www.django-rest-framework.org/tutorial/3-class-based-views/) ou [Function Based Views](https://www.django-rest-framework.org/api-guide/views/#function-based-views).
+Através do Django REST Framework podemos criar RESTful APIs através de [Class Based Views](https://www.django-rest-framework.org/tutorial/3-class-based-views/) ou [Function Based Views](https://www.django-rest-framework.org/api-guide/views/#function-based-views).
 
 Através de CBVs conseguimos criar com três linhas de código todas as operações CRUD de um modelo ou de uma tabela da base de dados. Se quisermos escrever lógica de negócios de uma forma mais customizável, para isso usamos FBVs.
 
