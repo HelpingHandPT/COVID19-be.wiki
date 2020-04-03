@@ -62,6 +62,33 @@ As classes [mixin](https://www.django-rest-framework.org/api-guide/generic-views
 |  update() |  UpdateModelMixin |  put() |
 |  delete() |  DestroyModelMixin |  delete() |
 
+Exemplo:
+
+    class StudentList(mixins.ListModelMixin,mixins.CreateModelMixin,generics.GenericAPIView):
+        queryset = Student.objects.all()
+        serializer_class= StudentSerializer
+
+        def get(self,request):
+            return self.list(request)
+
+        def post(self,request):
+            return self.create(request)
+
+    class StudentDetail(mixins.RetrieveModelMixin,mixins.UpdateModelMixin,mixins.DestroyModelMixin,generics.GenericAPIView):
+        queryset = Student.objects.all()
+        serializer_class= StudentSerializer
+
+        def get(self,request,pk):
+            return self.retrieve(request,pk)
+
+        def put(self,request,pk):
+            return self.update(request,pk)
+
+        def delete(self,request,pk):
+            return self.destroy(request,pk)
+
+
+
 ## Generics
 [Generics](https://www.django-rest-framework.org/api-guide/generic-views/) fornecidas pela estrutura REST permitem criar rapidamente views da API. Se as generics não atenderem às necessidades da API, podemos usar a classe `APIView` ou reutilizar os `mixins` e as classes base usadas pelas generics.
 
@@ -76,3 +103,15 @@ As classes [mixin](https://www.django-rest-framework.org/api-guide/generic-views
 |  RetrieveUpdateAPIView |
 |  RetrieveDestroyAPIView |
 |  RetrieveUpdateDestroyAPIView |
+
+Exemplo:
+
+    class StudentList(generics.ListCreateAPIView):
+        queryset = Student.objects.all()
+        serializer_class= StudentSerializer`
+
+    class StudentDetail(generics.RetrieveUpdateDestroyAPIView):
+        queryset = Student.objects.all()
+        serializer_class= StudentSerializer
+
+
