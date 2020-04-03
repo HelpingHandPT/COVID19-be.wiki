@@ -27,3 +27,28 @@ DRF inclui suporte para estilos de [Paginação](https://www.django-rest-framewo
 ## Segurança
 
 DRF suporta criação de Autenticação, Autorização e OAuth. Para isso basta apenas configurarmos, ou seja, não precisaremos de muito código para tal.
+
+
+# Componentes
+
+## Request
+
+A classe [`Request`](https://www.django-rest-framework.org/api-guide/requests/#requests) estende o [`HttpRequest`](https://docs.djangoproject.com/en/3.0/ref/request-response/#django.http.HttpRequest), adicionando suporte ao processamento de pedidos e autenticação.
+
+## Response
+
+A estrutura REST suporta a negociação de conteúdo HTTP, fornecendo uma classe [`Response`](https://www.django-rest-framework.org/api-guide/responses/), que permite retornar conteúdo que pode ser renderizado de várias formas, consoante o pedido do cliente.
+
+A classe `Response` subclassa [`SimpleTemplateResponse`](https://docs.djangoproject.com/en/3.0/ref/template-response/#simpletemplateresponse-objects) do Django. Os objetos `Response` são inicializados com dados, que devem consistir em primitivas nativas do Python. A estrutura REST usa a negociação de conteúdo HTTP padrão para determinar como deve renderizar o conteúdo da resposta final.
+
+## Status Codes
+
+O conjunto completo de [HTTP Status Codes](https://www.django-rest-framework.org/api-guide/status-codes/) incluídos no módulo de `status` está listado na documentação. Este mesmo módulo também inclui um conjunto de funções auxiliares para testar se um Status Code está é de um determinado tipo.
+
+
+## @api_view e APIView
+
+O decorador` @api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas FBVs).
+`APIView`, por sua vez, é uma classe que todas as CBVs devem extender.
+
+
