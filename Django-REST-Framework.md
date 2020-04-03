@@ -51,4 +51,28 @@ O conjunto completo de [HTTP Status Codes](https://www.django-rest-framework.org
 O decorador` @api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas FBVs).
 `APIView`, por sua vez, é uma classe que todas as CBVs devem extender.
 
+## Mixins
+As classes [mixin](https://www.django-rest-framework.org/api-guide/generic-views/#mixins) fornecem as acções que são usadas para fornecer o comportamento básico das vistas. Observemos que as classes mixin fornecem métodos de acção em vez de definir os métodos handler, como .get() e .post(), diretamente. Isso permite uma composição de comportamento mais flexível.
 
+| métodos Action  |  classes Mixin  | métodos Handler  |
+| ------------------- | ------------------- | ------------------- |
+|  list() |  ListModelMixin |  get() |
+|  create() |  CreateModelMixin |  post() |
+|  retrieve() |  RetrieveModelMixin |  get() |
+|  update() |  UpdateModelMixin |  put() |
+|  delete() |  DestroyModelMixin |  delete() |
+
+## Generics
+[Generics](https://www.django-rest-framework.org/api-guide/generic-views/) fornecidas pela estrutura REST permitem criar rapidamente views da API. Se as generics não atenderem às necessidades da API, podemos usar a classe `APIView` ou reutilizar os `mixins` e as classes base usadas pelas generics.
+
+| [Generics](https://www.django-rest-framework.org/api-guide/generic-views/#concrete-view-classes)  |
+| ------------------- |
+|  CreateAPIView |
+|  ListAPIView |
+|  RetrieveAPIView |
+|  DestroyAPIView |
+|  UpdateAPIView |
+|  ListCreateAPIView (operações sem id - coleções de instâncias do modelo) |
+|  RetrieveUpdateAPIView |
+|  RetrieveDestroyAPIView |
+|  RetrieveUpdateDestroyAPIView |
