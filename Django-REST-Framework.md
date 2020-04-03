@@ -163,6 +163,7 @@ Exemplo:
             student.delete()
             return Response(status=status.HTTP_204_NO_CONTENT)
 
+# CBVs
 
 ## Mixins
 As classes [mixin](https://www.django-rest-framework.org/api-guide/generic-views/#mixins) fornecem as acções que são usadas para fornecer o comportamento básico das vistas. Observemos que as classes mixin fornecem métodos de acção em vez de definir os métodos handler, como .get() e .post(), diretamente. Isso permite uma composição de comportamento mais flexível.
