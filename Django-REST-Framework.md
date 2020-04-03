@@ -1,5 +1,16 @@
 # Introdução
 
+Os exemplos providenciados nesta página de Wiki terão como por base o seguinte simples modelo:
+
+    class Student(models.Model):
+        id = models.IntegerField(primary_key=True)
+        name = models.CharField(max_length=20)
+        score = models.DecimalField(max_digits=10,decimal_places=3)
+
+        def __str__(self):
+            return self.id+self.name+self.score
+
+
 ## CBVs e FBVs
 
 Através desta extensão podemos criar RESTful APIs através de [Class Based Views](https://www.django-rest-framework.org/tutorial/3-class-based-views/) ou [Function Based Views](https://www.django-rest-framework.org/api-guide/views/#function-based-views).
