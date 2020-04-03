@@ -67,7 +67,7 @@ Exemplo:
 
 ## @api_view e APIView
 
-O decorador` @api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas FBVs).
+O decorador `@api_view` exibe uma lista de métodos HTTP aos quais view deve responder (este é usado nas FBVs).
 
 Exemplo:
 
