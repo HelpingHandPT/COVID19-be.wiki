@@ -12,13 +12,28 @@ _Nota_: além da documentação extensiva no site do DRF, existe ainda [Classy D
 
 Uma outra funcionalidade oferecida por DRF são Serializers. Estes são simples de criar e úteis quando um pedido REST chega no protocolo HTTP (XML, JSON, CSV, ...), convertendo o conteúdo desses formatos em objetos Python que poderão ser, posteriormente, armazenados na BD (o oposto também se verifica, ou seja, também podem converter objetos Python vindos da BD em JSON, XML, ...).
 
+Exemplo:
+
+    class StudentSerializer(serializers.ModelSerializer):
+        class Meta:
+            model= Student
+            fields=['id','name','score']
+
 ## ORM
 
 Outra funcionalidade útil é o Django Object Relational Mapping (ORM) que permite criar através de métodos operações de BD sem escrever qualquer linha de SQL.
 
+Exemplo:
+
+    Student.objects.all()
+    Student.objects.get(pk=pk)
+    
+
 ## Web Browsable API
 
 Para navegar pelo REST API, o DRF providencia um [Browsable API](https://www.django-rest-framework.org/topics/browsable-api/) onde poderemos realizar todas as operações HTTP (GET, POST, PUT, ...). É útil para operações CRUD, não substituíndo uma ferramenta como o Postman para certos pedidos.
+
+![DRF Browsable API GUI](https://www.django-rest-framework.org/img/admin.png)
 
 ## Paginação
 
@@ -45,6 +60,10 @@ A classe `Response` subclassa [`SimpleTemplateResponse`](https://docs.djangoproj
 
 O conjunto completo de [HTTP Status Codes](https://www.django-rest-framework.org/api-guide/status-codes/) incluídos no módulo de `status` está listado na documentação. Este mesmo módulo também inclui um conjunto de funções auxiliares para testar se um Status Code está é de um determinado tipo.
 
+Exemplo:
+
+    status.HTTP_201_CREATED
+    status.HTTP_400_BAD_REQUEST
 
 ## @api_view e APIView
 
@@ -198,3 +217,20 @@ Exemplo:
         serializer_class= StudentSerializer
 
 
+## ViewSets
+Uma classe [ViewSet](https://www.django-rest-framework.org/api-guide/viewsets/) é simplesmente um tipo de CBV, que não fornece manipuladores de métodos, como .get () ou .post (), e fornece ações como .list () e .create (). Extendendo uma classa a partir de [ViewSet](https://www.django-rest-framework.org/api-guide/viewsets/#viewset) precisaremos de providenciar a implementação para list(), create(), retrieve(), update() e delete(). Pos sua vez, com [ModelViewSet](https://www.django-rest-framework.org/api-guide/viewsets/#modelviewset) não precisamos de escrever quase código.
+Exemplo:
+
+    class StudentViewSet(viewsets.ModelViewSet):
+        queryset = Student.objects.all()
+        serializer_class = StudentSerializer
+
+Com ViewSets não precisamos de configurar os URLs por nós mesmos. Podemos utilizar [Routers]( https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/#using-routers).
+Exemplo:
+
+    router = DefaultRouter()
+    router.register('students',views.StudentViewSet)
+
+    urlpatterns = [
+        path('', include(router.urls)),
+    ]
