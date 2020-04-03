@@ -1,4 +1,4 @@
-# Criar um API
+# Criar um API simples
 
 Nesta página vamos aplicar informação presente na página [Django REST Framework](https://github.com/HelpingHandPT/COVID19-be/wiki/Django-REST-Framework) para criar um **API para Reserva de Voos**.
 
