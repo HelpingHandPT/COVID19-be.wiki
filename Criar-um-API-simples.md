@@ -23,6 +23,7 @@ Clicando no ficheiro .msi basta seguir os passos. Após a licensa, o primeiro pa
 
 Atenção que quando pedirem para escolher os produtos e funcionalidades que queremos instalar, optem por, pelo menos, MySQL Server, MySQL Workbench, MySQL Notifier, MySQL Connectors. Posteriormente, podemos ter de instalar requerimentos em falta clicando sobre um e depois no botão Execute (repetir para todos se forem mais do que um em falta).
 
+Nota: Se não gostam do MySQL Workbench, sugiro o cliente [HeidiSQL](https://www.heidisql.com/). A instalação é direta.
 
 ### Instalar python mysqlclient
 
