@@ -109,7 +109,27 @@ Dentro da app C:/djangorest/wikiHelpingHand/flightApp/models.py, criemos os mode
 
 ## Criar os serializers
 
-TODO
+Criar dentro da app C:/djangorest/wikiHelpingHand/flightApp/ um ficheiro de nome serializers.py. Dentro desse ficheiro, começamos por importar os serializers e os modelos. Criar uma class para cada serializer que extende [ModelSerializer](https://www.django-rest-framework.org/api-guide/serializers/#modelserializer) e, dentro da mesma, definimos uma class Meta.
+
+	from rest_framework import serializers
+	from flightApp.models import Flight,Passenger,Reservation
+
+	class FlightSerializer(serializers.ModelSerializer):
+		class Meta:
+			model = Flight
+			fields='__all__' # Ao usar __all__ significa que queremos usar todos os campos do modelo
+							 # Se quisermos só alguns podemos usar fields=['flightNumber','operatingAirlines','departureCity']
+
+	class PassengerSerializer(serializers.ModelSerializer):
+		class Meta:
+			model = Passenger
+			fields='__all__'
+
+	class ReservationSerializer(serializers.ModelSerializer):
+		class Meta:
+			model = Reservation
+			fields='__all__'
+
 
 ## Criar ViewSets
 
