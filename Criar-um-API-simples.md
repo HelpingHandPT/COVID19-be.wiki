@@ -229,11 +229,68 @@ podemos ver o API e testar as operações CRUD navegando até `http://localhost:
 
 ## Implementar o endpoint findFlights
 
-TODO
+Em views.py criar a FBV find_flights que irá retornar todos os voos após indicarmos qual a departureCity, arrivalCity e dateOfDeparture.
+
+	from django.shortcuts import render
+	from flightApp.models import Flight,Passenger,Reservation
+	from flightApp.serializers import FlightSerializer,PassengerSerializer,ReservationSerializer
+	from rest_framework import viewsets
+	from rest_framework.response import Response
+	from rest_framework.decorators import api_view
+
+	# Create your views here.
+	@api_view(['POST'])
+	def find_flights(request):
+		#Filtrar voos todos
+		flights=Flight.objects.filter(departureCity=request.data['departureCity'],arrivalCity=request.data['arrivalCity'],dateOfDeparture=request.data['dateOfDeparture'])
+		#Criar um objeto serializer
+		serializer=FlightSerializer(flights,many=True)
+		return Response(serializer.data)
+
+	class FlightViewSet(viewsets.ModelViewSet):
+		queryset=Flight.objects.all()
+		serializer_class=FlightSerializer
+
+	class PassengerViewSet(viewsets.ModelViewSet):
+		queryset=Passenger.objects.all()
+		serializer_class=PassengerSerializer
+
+	class ReservationViewSet(viewsets.ModelViewSet):
+		queryset=Reservation.objects.all()
+		serializer_class=ReservationSerializer
+
+Além disso, como é FBV nos urls.py temos de usar `urlpatterns`,
+
+	from django.contrib import admin
+	from django.urls import path, include
+	from flightApp import views
+	from rest_framework.routers import DefaultRouter
+
+	router = DefaultRouter()
+	router.register('flights', views.FlightViewSet)
+	router.register('passenger', views.PassengerViewSet)
+	router.register('reservations', views.ReservationViewSet)
+
+
+	urlpatterns = [
+		path('admin/', admin.site.urls),
+		path('',include(router.urls)),
+		path('findFlights/',views.find_flights) # Endpoint para a vista find_flights
+	]
+
 
 ## Testar findFlights
 
-TODO
+Usando o Browsable API, começamos por criar vários dummy para com a mesma departureCity, arrivalCity e dateOfDeparture.
+
+O Browsable API do DRF não permite testar estas vistas com uma lógica diferente de operações CRUD. Para tal, usamos o Postman.
+
+Abrindo o Postman, vamos criar um novo request POST para http://localhost:8000/findFlights/
+
+Posteriormente, clicamos em Body. Dentro do Body, x-www-form-urlencoded.
+
+Aqui introduzimos como keys: departureCity, arrivalCity e dateOfDeparture ; como value os valores criados no início desta parte. No meu caso obtive Status 200 OK com uma lista de voos.
+
 
 ## Implementar o endpoint bookFlight
 
