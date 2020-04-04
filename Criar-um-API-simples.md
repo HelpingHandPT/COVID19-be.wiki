@@ -31,6 +31,11 @@ Este Python interface para MySQL permitirá que nos conectemos a uma base de dad
 
     pip install mysqlclient
 
+### Instalar Django REST Framework
+
+Django REST Framework é um kit de ferramentas poderoso e flexível para criar Web APIs. Esta instalação pode não ser necessária se o ficheiro `requirements.txt` instalou por nós. Caso contrário, uma vez dentro do ambiente virtual (se não entenderem esta referência, ler página [Configurar e Correr o Projecto](https://github.com/HelpingHandPT/COVID19-be/wiki/Configurar-e-Correr-o-Projecto)), a instalação do [djangorestframework](https://pypi.org/project/djangorestframework/) é direta, basta usar o seguinte comando
+
+    pip install djangorestframework
 
 ###  Instalar Postman
 
