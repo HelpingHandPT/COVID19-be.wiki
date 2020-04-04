@@ -294,8 +294,116 @@ Aqui introduzimos como keys: departureCity, arrivalCity e dateOfDeparture ; como
 
 ## Implementar o endpoint bookFlight
 
-TODO
+Vamos criar uma FBV para reserva de voos (bookFlight). Aqui nós queremos introduzir no cliente firstName, lastName, middleName, email e phone. Adicionalmente, o cliente também deverá passar um flightId.
+
+Como um voo pode ter mais do que uma reserva, precisamos de ir a models.py e alterar a relação de Reservations com Flight de OneToOneField para ForeingKey (uma para muitas).
+
+	from django.db import models
+
+	# Create your models here.
+
+	class Flight(models.Model):
+		flightNumber=models.CharField(max_length=10)
+		operatingAirlines=models.CharField(max_length=20)
+		departureCity=models.CharField(max_length=20)
+		arrivalCity=models.CharField(max_length=20)
+		dateOfDeparture=models.DateField()
+		estimatedTimeOfDeparture=models.TimeField()
+
+	class Passenger(models.Model):
+		firstName = models.CharField(max_length=20)
+		lastName = models.CharField(max_length=20)
+		middleName = models.CharField(max_length=20)
+		email = models.CharField(max_length=20)
+		phone = models.CharField(max_length=10)
+
+	class Reservation(models.Model): # Este modelo tem relação com os anteriores.
+		flight = models.ForeignKey(Flight,on_delete=models.CASCADE) # CASCADE significa que se um flight é apagado, essa reserva também deve ser apagada.
+		passenger = models.OneToOneField(Passenger,on_delete=models.CASCADE)
+
+
+Após esta alteração nos models.py precisamos de fazer migrações:
+
+	(venv) PS C:\djangorest\wikiHelpingHand> python manage.py makemigrations
+	Migrations for 'flightApp':
+	  flightApp\migrations\0002_auto_20200404_2334.py
+		- Alter field flight on reservation
+
+Em views.py
+
+	from django.shortcuts import render
+	from flightApp.models import Flight,Passenger,Reservation
+	from flightApp.serializers import FlightSerializer,PassengerSerializer,ReservationSerializer
+	from rest_framework import viewsets
+	from rest_framework.response import Response
+	from rest_framework.decorators import api_view
+	from rest_framework import status
+
+	# Create your views here.
+	@api_view(['POST'])
+	def find_flights(request):
+		#Filtrar voos todos
+		flights=Flight.objects.filter(departureCity=request.data['departureCity'],arrivalCity=request.data['arrivalCity'],dateOfDeparture=request.data['dateOfDeparture'])
+		#Criar um objeto serializer
+		serializer=FlightSerializer(flights,many=True)
+		return Response(serializer.data)
+
+	@api_view(['POST'])
+	def save_reservation(request):
+		flight=Flight.objects.get(id=request.data['flightId'])
+		passenger=Passenger()
+		passenger.firstName=request.data['firstName']
+		passenger.lastName=request.data['lastName']
+		passenger.middleName=request.data['middleName']
+		passenger.email=request.data['email']
+		passenger.phone=request.data['phone']
+                passenger.save()
+
+		reservation=Reservation()
+		reservation.flight = flight
+		reservation.passenger = passenger
+		reservation.save()
+		return Response(status=status.HTTP_201_CREATED)
+
+	class FlightViewSet(viewsets.ModelViewSet):
+		queryset=Flight.objects.all()
+		serializer_class=FlightSerializer
+
+	class PassengerViewSet(viewsets.ModelViewSet):
+		queryset=Passenger.objects.all()
+		serializer_class=PassengerSerializer
+
+	class ReservationViewSet(viewsets.ModelViewSet):
+		queryset=Reservation.objects.all()
+		serializer_class=ReservationSerializer
+
+
+Em urls.py
+
+	from django.contrib import admin
+	from django.urls import path, include
+	from flightApp import views
+	from rest_framework.routers import DefaultRouter
+
+	router = DefaultRouter()
+	router.register('flights', views.FlightViewSet)
+	router.register('passenger', views.PassengerViewSet)
+	router.register('reservations', views.ReservationViewSet)
+
+
+	urlpatterns = [
+		path('admin/', admin.site.urls),
+		path('',include(router.urls)),
+		path('findFlights/',views.find_flights),
+		path('saveReservation/',views.save_reservation)
+	]
+
+
 
 ## Testar bookFlight
 
-TODO
+Abrindo novamente o Postman, vamos criar um novo request POST para http://localhost:8000/saveReservation/
+
+Posteriormente, clicamos em Body. Dentro do Body, x-www-form-urlencoded.
+
+Aqui introduzimos como keys: flightId, firstName, lastName, middleName, email e phone; como value adicionamos um flightId existente criado anteriormente e o utilizador pode nem existir. No fim devemos obter um Status 201 Created.
