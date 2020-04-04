@@ -81,7 +81,31 @@ Para instalar a aplicação Postman, basta ir até [aqui](https://www.postman.co
 
 ## Criar os modelos
 
-TODO
+Dentro da app C:/djangorest/wikiHelpingHand/flightApp/models.py, criemos os modelos da seguinte forma
+
+	from django.db import models
+
+	# Create your models here.
+
+	class Flight(models.Model):
+		flightNumber=models.CharField(max_length=10)
+		operatingAirlines=models.CharField(max_length=20)
+		departureCity=models.CharField(max_length=20)
+		arrivalCity=models.CharField(max_length=20)
+		dateOfDeparture=models.DateField()
+		estimatedTimeOfDeparture=models.TimeField()
+
+	class Passenger(models.Model):
+		firstName = models.CharField(max_length=20)
+		lastName = models.CharField(max_length=20)
+		middleName = models.CharField(max_length=20)
+		email = models.CharField(max_length=20)
+		phone = models.CharField(max_length=10)
+
+	class Reservation(models.Model): # Este modelo tem relação com os anteriores.
+		flight = models.OneToOneField(Flight,on_delete=models.CASCADE) # CASCADE significa que se um flight é apagado, essa reserva também deve ser apagada.
+		passenger = models.OneToOneField(Passenger,on_delete=models.CASCADE)
+
 
 ## Criar os serializers
 
