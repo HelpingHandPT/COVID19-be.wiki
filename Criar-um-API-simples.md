@@ -81,7 +81,7 @@ Para instalar a aplicação Postman, basta ir até [aqui](https://www.postman.co
 
 ## Criar os modelos
 
-Dentro da app C:/djangorest/wikiHelpingHand/flightApp/models.py, criemos os modelos da seguinte forma
+Dentro de C:/djangorest/wikiHelpingHand/flightApp/models.py, criemos os modelos da seguinte forma
 
 	from django.db import models
 
