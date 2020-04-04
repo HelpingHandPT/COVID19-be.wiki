@@ -34,7 +34,7 @@ Este Python interface para MySQL permitirá que nos conectemos a uma base de dad
 
 ###  Instalar Postman
 
-TODO
+Para instalar a aplicação Postman, basta ir até [aqui](https://www.postman.com/downloads/) e selecionar a versão que precisamos com base no OS do dispositivo que estamos a utilizar. Ainda que seja um ambiente completo para desenvolvimento de APIs, nós vamos usar apenas para testar o nosso RESTful API.
 
 
 ## Criar o projeto
