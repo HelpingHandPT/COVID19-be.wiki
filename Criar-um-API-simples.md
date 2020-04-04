@@ -8,11 +8,21 @@ O objetivo deste API é permitir que os passageiros encontrem voos e reservem os
 
 Vamos assumir que os passos presentes na página [Configurar e Correr o Projecto](https://github.com/HelpingHandPT/COVID19-be/wiki/Configurar-e-Correr-o-Projecto) foram seguidos e já temos um ambiente virtual com Django.
 
-TODO
+_Nota_: os passos aqui presentes foram criados numa máquina com Windows.
 
-###  Instalar MySQL e HeidiSQL
 
-TODO
+###  Instalar MySQL e MySQL Workbench
+
+1. Fazer o download do MySQL Server.
+
+Vai à [página de downloads do MySQL]( https://dev.mysql.com/downloads/mysql/). Faz o download do MySQL Community Server e há um botão Go to Download Page > para o instalar Windows (x86, 32 & 64 bits). Nessa página que aparece, veremos Windows (x86, 32-bit) MSI Installer. Clicamos no respetivo botão de Download seremos perguntados se queremos fazer Login ou Sign Up. Esse passo pode ser ignorado clicando na ligação presente no final da página que diz: No thanks, just start my download.
+
+2. Instalar MySQL Server
+
+Clicando no ficheiro .msi basta seguir os passos. Após a licensa, o primeiro passos será escolher se queremos instalar a versão 32-bits ou 64-bits do MySQL Server.
+
+Atenção que quando pedirem para escolher os produtos e funcionalidades que queremos instalar, optem por, pelo menos, MySQL Server, MySQL Workbench, MySQL Notifier, MySQL Connectors. Posteriormente, podemos ter de instalar requerimentos em falta clicando sobre um e depois no botão Execute (repetir para todos se forem mais do que um em falta).
+
 
 ### Instalar python mysqlclient
 
