@@ -78,6 +78,7 @@ Para instalar a aplicação Postman, basta ir até [aqui](https://www.postman.co
 			}
 		}
 
+5.	Criar uma tabela na BD de nome wikiHelpingHand.
 
 ## Criar os modelos
 
@@ -99,7 +100,7 @@ Dentro de C:/djangorest/wikiHelpingHand/flightApp/models.py, criemos os modelos 
 		firstName = models.CharField(max_length=20)
 		lastName = models.CharField(max_length=20)
 		middleName = models.CharField(max_length=20)
-		email = models.CharField(max_length=20)
+		email = models.CharField(max_length=20) # Podemos colocar um número maior aqui pois é um email.
 		phone = models.CharField(max_length=10)
 
 	class Reservation(models.Model): # Este modelo tem relação com os anteriores.
@@ -133,19 +134,98 @@ Criar dentro da app C:/djangorest/wikiHelpingHand/flightApp/ um ficheiro de nome
 
 ## Criar ViewSets
 
-TODO
+Neste passo vamos criar as views dos endpoints REST para as operações CRUD. Então, dentro de C:/djangorest/wikiHelpingHand/flightApp/views.py, começaremos por importar os modelos, serializers e [ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/).
+
+	from django.shortcuts import render
+	from flightApp.models import Flight,Passenger,Reservation
+	from flightApp.serializers import FlightSerializer,PassengerSerializer,ReservationSerializer
+	from rest_framework import viewsets
+
+	# Create your views here.
+	class FlightViewSet(viewsets.ModelViewSet):
+		queryset=Flight.objects.all()
+		serializer_class=FlightSerializer
+
+	class PassengerViewSet(viewsets.ModelViewSet):
+		queryset=Passenger.objects.all()
+		serializer_class=PassengerSerializer
+
+	class ReservationViewSet(viewsets.ModelViewSet):
+		queryset=Reservation.objects.all()
+		serializer_class=ReservationSerializer
+
 
 ## Configurar o Router
 
-TODO
+Neste passo vamos configurar os urls.py. Dentro de C:/djangorest/wikiHelpingHand/wikiHelpingHand/urls.py. Começaremos por importar include, as views (da flightApp) e do DRF [DefaultRouter](https://www.django-rest-framework.org/api-guide/routers/#defaultrouter).
+
+	from django.contrib import admin
+	from django.urls import path, include
+	from flightApp import views
+	from rest_framework.routers import DefaultRouter
+
+	router = DefaultRouter()
+	router.register('flights', views.FlightViewSet)
+	router.register('passenger', views.PassengerViewSet)
+	router.register('reservations', views.ReservationViewSet)
+
+
+	urlpatterns = [
+		path('admin/', admin.site.urls),
+		path('',include(router.urls))
+	]
+
+
 
 ## Migrações
 
-TODO
+Uma vez que já temos a BD wikiHelpingHand criada, para criar as tabelas (inclusive as do Django) basta executar os dois comandos a seguir
+
+	(venv) PS C:\djangorest\wikiHelpingHand> python manage.py makemigrations
+	Migrations for 'flightApp':
+	  flightApp\migrations\0001_initial.py
+		- Create model Flight
+		- Create model Passenger
+		- Create model Reservation
+
+e 
+
+	(venv) PS C:\djangorest\wikiHelpingHand> python manage.py migrate       
+	System check identified some issues:
+
+	WARNINGS:
+	?: (mysql.W002) MySQL Strict Mode is not set for database connection 'default'
+			HINT: MySQL's Strict Mode fixes many data integrity problems in MySQL, such as data truncation upon insertion, by escalating warnings into errors. It is strongly recommended you activate it. See: 
+	https://docs.djangoproject.com/en/3.0/ref/databases/#mysql-sql-mode
+	Operations to perform:
+	  Apply all migrations: admin, auth, contenttypes, flightApp, sessions
+	Running migrations:
+	  Applying contenttypes.0001_initial... OK
+	  Applying auth.0001_initial... OK
+	  Applying admin.0001_initial... OK
+	  Applying admin.0002_logentry_remove_auto_add... OK
+	  Applying admin.0003_logentry_add_action_flag_choices... OK
+	  Applying contenttypes.0002_remove_content_type_name... OK
+	  Applying auth.0002_alter_permission_name_max_length... OK
+	  Applying auth.0003_alter_user_email_max_length... OK
+	  Applying auth.0004_alter_user_username_opts... OK
+	  Applying auth.0005_alter_user_last_login_null... OK
+	  Applying auth.0006_require_contenttypes_0002... OK
+	  Applying auth.0007_alter_validators_add_error_messages... OK
+	  Applying auth.0008_alter_user_username_max_length... OK
+	  Applying auth.0009_alter_user_last_name_max_length... OK
+	  Applying auth.0010_alter_group_name_max_length... OK
+	  Applying auth.0011_update_proxy_permissions... OK
+	  Applying flightApp.0001_initial... OK
+	  Applying sessions.0001_initial... OK
 
 ## Primeira fase de testes
 
-TODO
+Iniciando o servidor
+
+    python manage.py runserver
+
+podemos ver o API e testar as operações CRUD.
 
 ## Implementar o endpoint findFlights
 
