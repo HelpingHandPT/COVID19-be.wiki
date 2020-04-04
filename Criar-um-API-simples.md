@@ -52,10 +52,6 @@ Para instalar a aplicação Postman, basta ir até [aqui](https://www.postman.co
 
         (venv) PS C:\djangorest\wikiHelpingHand> python manage.py startapp flightApp
 
-1.	Criar um projeto. Chamei de wikiHelpingHand.
-    (venv) PS C:\djangorest> django-admin startproject wikiHelpingHand
-2.	Criar uma aplicação. Chamei de flightApp.
-    (venv) PS C:\djangorest\wikiHelpingHand> python manage.py startapp flightApp
 3.	Ir a C:/djangorest/wikiHelpingHand/wikiHelpingHand/settings.py para adicionar as APPS.
 
 		INSTALLED_APPS = [
