@@ -225,7 +225,7 @@ Iniciando o servidor
 
     python manage.py runserver
 
-podemos ver o API e testar as operações CRUD.
+podemos ver o API e testar as operações CRUD navegando até `http://localhost:8000/`
 
 ## Implementar o endpoint findFlights
 
