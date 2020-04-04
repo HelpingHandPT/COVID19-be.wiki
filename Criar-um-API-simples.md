@@ -28,7 +28,7 @@ Atenção que quando pedirem para escolher os produtos e funcionalidades que que
 
 Uma vez dentro do ambiente virtual (se não entenderem esta referência, ler página [Configurar e Correr o Projecto](https://github.com/HelpingHandPT/COVID19-be/wiki/Configurar-e-Correr-o-Projecto)), a instalação do [mysqlclient](https://pypi.org/project/mysqlclient/) é direta, basta usar o seguinte comando
 
-   pip install mysqlclient
+    pip install mysqlclient
 
 
 ###  Instalar Postman
